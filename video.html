@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Video Lab — Satura Lab</title><link rel="icon" href="assets/img/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">SATURA<span>LAB</span></a><nav><a href="index.html">Inicio</a><a href="youtube.html">YouTube</a><a href="mp3.html">MP3</a><a href="doc.html">Docs</a></nav></header>
+<main class="page"><p class="eyebrow">LAB 06 / LOCAL VIDEO</p><h1>Video <span>Lab</span></h1><p>Reproduce un archivo de vídeo de tu dispositivo y aplica un efecto de audio moderado en tiempo real. El archivo no se sube a ningún servidor.</p>
+<div class="warning"><strong>Escucha segura</strong><p>Empieza con el volumen del dispositivo bajo. El efecto puede sonar áspero. No uses auriculares para probar efectos intensos y detén la reproducción si resulta incómoda. La salida está atenuada y limitada, pero el nivel final también depende de tu dispositivo.</p></div>
+<div class="panel"><label for="videoFile">Seleccionar vídeo local (MP4, WebM u otro formato compatible)</label><input id="videoFile" type="file" accept="video/*"><video id="localVideo" class="local-video" controls playsinline></video>
+<label for="videoDrive">Intensidad de saturación <span id="videoDriveValue">10%</span></label><input id="videoDrive" class="range" type="range" min="0" max="45" value="10">
+<div class="controls"><button id="enableProcessing" disabled>Activar procesamiento</button><button id="disableProcessing" class="secondary" disabled>Audio normal</button><button id="stopVideo" class="secondary" disabled>Detener y liberar</button></div><p id="videoStatus" class="status" aria-live="polite">Selecciona un vídeo para empezar.</p></div>
+<p class="muted">Nota: el navegador debe poder reproducir el formato del archivo. Algunos vídeos pueden no incluir una pista de audio.</p></main>
+<script src="assets/js/audio.js"></script><script src="assets/js/video.js"></script></body></html>

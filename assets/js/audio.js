@@ -8,7 +8,12 @@ window.SaturaAudio = (() => {
   }
   function makeCurve(amount = 0) {
     const n = 2048, curve = new Float32Array(n);
-    const drive = 1 + Math.max(0, Math.min(100, Number(amount))) / 18;
+    const intensity = Math.max(0, Math.min(100, Number(amount)));
+    if (intensity === 0) {
+      for (let i = 0; i < n; i++) curve[i] = (i * 2) / (n - 1) - 1;
+      return curve;
+    }
+    const drive = 1 + intensity / 18;
     for (let i = 0; i < n; i++) {
       const x = (i * 2) / (n - 1) - 1;
       curve[i] = Math.tanh(x * drive) / Math.tanh(drive);
